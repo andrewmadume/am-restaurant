@@ -115,6 +115,11 @@ header {
   color: #bdaf94;
   margin-top: 7px;
 }
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
 .monogram {
   border: 1px solid #a78a54;
   border-radius: 50%;

@@ -4,7 +4,7 @@ A responsive, frontend-only restaurant website, built with React, TypeScript, Vi
 
 ## Develop
 
-Requires Node.js 24. Run `npm ci`, then `npm run dev`. `npm run build` checks TypeScript and builds `dist/`; `npm run preview` serves the production build.
+Requires Node.js 24. Run `npm ci`, then `npm run dev`. `npm test` checks browser-compatible phone validation and encoded email/WhatsApp handoffs. `npm run build` checks TypeScript and builds `dist/`; `npm run preview` serves the production build.
 
 ## Content and configuration
 
@@ -14,7 +14,7 @@ All menu entries are clearly labelled samples. No prices, reviews, opening hours
 
 Reservation and contact forms validate details and prepare a message locally. Configured email and WhatsApp links open the customer's own app to send the message; no server stores it and no booking is confirmed. With neither receiving address configured, customers can copy the message and see an explicit configuration notice. Do not accept online reservations until a verified receiving channel is configured. Do not add sensitive data to analytics or browser storage.
 
-Testimonials render only when genuine approved quotes are configured. Map and social links appear only when real URLs are configured. No structured data with unverified business facts is published.
+Testimonials render only when genuine approved quotes are configured. Map and social links appear only when real URLs are configured. Restaurant structured data includes only the supplied name and verified website URL; no unverified business facts are published.
 
 ## Deployment
 

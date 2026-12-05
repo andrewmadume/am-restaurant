@@ -28,6 +28,7 @@ import {
   type Dish,
 } from "./config";
 import "./style.css";
+import { phonePattern, enquiryLinks } from "./enquiry";
 
 const nav = [
   ["home", "Home"],
@@ -53,9 +54,14 @@ function route() {
 function Brand() {
   return (
     <span className="brand">
-      <span className="monogram">AM</span>
+      {r.logo ? (
+        <img className="brand-logo" src={r.logo} alt="" />
+      ) : (
+        <span className="monogram">AM</span>
+      )}
       <span>
-        AM RESTAURANT<small>FOOD · PEOPLE · MOMENTS</small>
+        {r.name.toUpperCase()}
+        <small>FOOD · PEOPLE · MOMENTS</small>
       </span>
     </span>
   );
@@ -629,6 +635,7 @@ function EnquiryForm({ reservation = false }: { reservation?: boolean }) {
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
+  const handoff = enquiryLinks(r, message, reservation);
   const occasion =
     new URLSearchParams(location.hash.split("?")[1] || "").get("occasion") ||
     "";
@@ -689,6 +696,13 @@ function EnquiryForm({ reservation = false }: { reservation?: boolean }) {
         }
       }}
     >
+      {!r.email && !r.whatsapp && (
+        <p className="setup-notice">
+          Online enquiry delivery is not yet available. You can prepare and copy
+          your request here while the restaurant’s contact details are being
+          added.
+        </p>
+      )}
       <div className="form-row">
         <label>
           Full name <span>*</span>
@@ -720,7 +734,7 @@ function EnquiryForm({ reservation = false }: { reservation?: boolean }) {
           type="tel"
           autoComplete="tel"
           required={reservation}
-          pattern="[+0-9 ()\-]{7,25}"
+          pattern={phonePattern}
           placeholder="Include your country code"
           maxLength={25}
         />
@@ -799,7 +813,7 @@ function EnquiryForm({ reservation = false }: { reservation?: boolean }) {
             {r.whatsapp && (
               <a
                 className="button"
-                href={`https://wa.me/${r.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`}
+                href={handoff.whatsapp}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -807,10 +821,7 @@ function EnquiryForm({ reservation = false }: { reservation?: boolean }) {
               </a>
             )}
             {r.email && (
-              <a
-                className="button outline-dark"
-                href={`mailto:${r.email}?subject=${encodeURIComponent(reservation ? "Table reservation enquiry" : "Website enquiry")}&body=${encodeURIComponent(message)}`}
-              >
+              <a className="button outline-dark" href={handoff.email}>
                 Continue in email
               </a>
             )}
